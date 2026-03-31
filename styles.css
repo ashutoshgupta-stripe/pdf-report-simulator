@@ -1,0 +1,332 @@
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+/* ── Tokens ── */
+:root {
+  --text-default: #1A2C44;
+  --neutral-600: #50617A;
+  --neutral-500: #667691;
+  --neutral-50:  #ECF1F6;
+  --bg-offset:   #F4F7FA;
+  --bg-surface:  #FFFFFF;
+  --blurple:     #533AFD;
+
+  --page-w: 842px;
+  --page-h: 595px;
+  --margin-h: 40px;
+  --content-w: 762px;
+}
+
+/* ── App Layout ── */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #F0F2F5;
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+/* ── Control Panel (sidebar) ── */
+.control-panel {
+  width: 280px;
+  min-width: 280px;
+  background: #fff;
+  border-right: 1px solid #E2E8F0;
+  padding: 24px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.control-panel h1 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-default);
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.control-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--neutral-600);
+  margin: 0;
+}
+
+.control-section select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-default);
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+}
+.control-section select:focus {
+  border-color: var(--blurple);
+  box-shadow: 0 0 0 2px rgba(83,58,253,0.12);
+}
+
+/* Toggle group */
+.toggle-group {
+  display: flex;
+  background: var(--bg-offset);
+  border-radius: 6px;
+  padding: 2px;
+}
+.toggle-group button {
+  flex: 1;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--neutral-600);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all .15s ease;
+}
+.toggle-group button.active {
+  background: #fff;
+  color: var(--text-default);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+/* Column checkboxes */
+.column-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.column-toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-default);
+}
+.column-toggle-item input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--blurple);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Font size selector */
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.size-btn {
+  padding: 5px 10px;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--neutral-600);
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.size-btn:hover {
+  border-color: var(--blurple);
+  color: var(--text-default);
+}
+.size-btn.active {
+  background: var(--blurple);
+  border-color: var(--blurple);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── PDF Viewer area ── */
+.pdf-viewer {
+  flex: 1;
+  overflow: auto;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.pdf-viewer-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--neutral-600);
+  font-size: 14px;
+  text-align: center;
+  padding: 40px;
+}
+.pdf-viewer-msg.error { color: #c0392b; }
+
+/* ── PDF Page ── */
+.pdf-page {
+  width: var(--page-w);
+  height: var(--page-h);
+  background: var(--bg-surface);
+  color: var(--text-default);
+  font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+  position: relative;
+  box-shadow: 0 2px 20px rgba(0,0,0,.12);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Header */
+.pdf-header {
+  position: absolute;
+  top: 32px;
+  left: var(--margin-h);
+  width: var(--content-w);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 24px;
+}
+.pdf-logo svg { display: block; }
+.pdf-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.31px;
+  color: var(--text-default);
+  font-feature-settings: "lnum", "pnum";
+}
+
+/* Meta row */
+.pdf-meta {
+  position: absolute;
+  top: 72px;
+  left: var(--margin-h);
+  width: var(--content-w);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.pdf-meta-left, .pdf-meta-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pdf-meta-right { text-align: right; }
+.pdf-meta-left, .pdf-meta-right, .pdf-meta-left div, .pdf-meta-right div {
+  font-size: 10px;
+  line-height: 15px;
+}
+.pdf-meta .bold   { font-weight: 600; color: var(--text-default); }
+.pdf-meta .normal { font-weight: 400; }
+.pdf-meta .muted  { font-weight: 400; color: var(--neutral-600); }
+
+/* Table */
+.pdf-table-area {
+  position: absolute;
+  top: 131px;
+  left: var(--margin-h);
+  width: var(--content-w);
+  bottom: 53px;
+  overflow: hidden;
+}
+.pdf-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.pdf-table th {
+  font-size: 7px;
+  font-weight: 600;
+  line-height: 20px;
+  height: 20px;
+  letter-spacing: 0.14px;
+  text-transform: uppercase;
+  color: var(--neutral-600);
+  background: var(--bg-offset);
+  border-bottom: 1px solid var(--neutral-50);
+  padding: 0 6px;
+  text-align: left;
+  white-space: nowrap;
+}
+.pdf-table th {
+  position: relative;
+}
+.pdf-table th.r { text-align: right; }
+
+.th-label {
+  pointer-events: none;
+}
+.col-resizer {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  width: 5px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 1;
+}
+.col-resizer:hover,
+.col-resizer:active {
+  background: var(--blurple);
+  opacity: 0.4;
+}
+
+.pdf-table td {
+  font-weight: 400;
+  color: var(--text-default);
+  padding: 4px 6px;
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pdf-table td.r { text-align: right; }
+.pdf-table td.mono { font-family: Menlo, Monaco, "Courier New", monospace; }
+.pdf-table td.wrap { white-space: normal; }
+
+.pdf-table tr.even { background: var(--bg-surface); }
+.pdf-table tr.odd  { background: var(--bg-offset); }
+.pdf-table tr.total-row { font-weight: 600; border-top: 1px solid var(--neutral-50); }
+
+/* Stacked date/time cell — matches Figma node 39:3939 */
+.dt-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.dt-stack span {
+  line-height: normal;
+  font-weight: 400;
+}
+.dt-stack .time { color: var(--neutral-500); }
+
+/* Footer */
+.pdf-footer {
+  position: absolute;
+  bottom: 22px;
+  left: var(--margin-h);
+  width: var(--content-w);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 10px;
+  font-size: 8px;
+  font-weight: 400;
+  color: var(--neutral-600);
+}
